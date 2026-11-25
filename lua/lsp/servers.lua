@@ -33,6 +33,7 @@ M.get_server_list = function()
 		"lua_ls",
 		"bashls",
 		"dockerls",
+        "ruff",
 		-- installed here so mason tracks/updates it, but NOT auto-enabled below —
 		-- plugins/lang/rust.lua's rustaceanvim starts and owns this client itself,
 		-- see plugins/lsp/mason.lua's automatic_enable.exclude
