@@ -116,6 +116,9 @@ M.setup_server_configs = function()
 			"requirements.txt",
 			".git",
 		},
+        settings = {
+			pyright = { disableOrganizeImports = true },
+		},
 	})
 
 	-- Lua

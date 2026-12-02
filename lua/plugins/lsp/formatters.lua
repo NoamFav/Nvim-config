@@ -22,36 +22,26 @@ return {
 	},
 
 	{
-		"nvimtools/none-ls.nvim",
-		event = { "BufReadPre", "BufNewFile" },
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-			"nvimtools/none-ls-extras.nvim",
-		},
-		config = function()
-			local null_ls = require("null-ls")
-
-			null_ls.setup({
-				sources = {
-					-- downgraded to HINT, pyright's actual errors shouldn't have
-					-- to compete with flake8 opinions for attention
-					require("none-ls.diagnostics.flake8").with({
-						diagnostics_postprocess = function(diagnostic)
-							diagnostic.severity = vim.diagnostic.severity.HINT
-						end,
-					}),
-				},
-			})
-		end,
-	},
-
-	{
 		"mhartington/formatter.nvim",
 		event = "VeryLazy",
 		opts = function()
 			return {
 				filetype = {
-					python = { require("formatter.filetypes.python").black },
+                    python = {
+						function()
+							local util = require("formatter.util")
+							return {
+								exe = "ruff",
+								args = {
+									"format",
+									"--stdin-filename",
+									util.escape_path(util.get_current_buffer_file_path()),
+									"-",
+								},
+								stdin = true,
+							}
+						end,
+					},
 					lua = { require("formatter.filetypes.lua").stylua },
 					cpp = { require("formatter.filetypes.cpp").clangformat },
 					c = { require("formatter.filetypes.c").clangformat },
