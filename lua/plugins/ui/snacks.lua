@@ -195,10 +195,12 @@ return {
 				files = { exclude = { "assets", "third_party" } },
 				smart = { exclude = { "assets", "third_party" } },
 				grep = { exclude = { "assets", "third_party" } },
+				explorer = {
+					format = function(item, picker)
+						return require("core.cc_status").format(item, picker)
+					end,
+				},
 			},
-			format = function(item, picker)
-				return require("core.cc_status").format(item, picker)
-			end,
 		},
 		rename = { enabled = true },
 		toggle = { enabled = true },
