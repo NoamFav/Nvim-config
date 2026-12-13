@@ -32,9 +32,19 @@ end
 function M.format(item, picker)
 	local ret = Snacks.picker.format.file(item, picker)
 	local mark = M.marks[by_path[item.file]]
-	if mark then
-		ret[#ret + 1] = { " " .. mark.icon, mark.hl, virtual = true }
+	if not mark then
+		return ret
 	end
+	for i, seg in ipairs(ret) do
+		if seg.field == "file" then
+			seg[2] = mark.hl
+			local icon = ret[i - 1] -- folder icon sits right before the name; tint it too, like eza
+			if icon and icon.virtual and icon[2] then
+				icon[2] = mark.hl
+			end
+		end
+	end
+	ret[#ret + 1] = { " " .. mark.icon, mark.hl, virtual = true }
 	return ret
 end
 

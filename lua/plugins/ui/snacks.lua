@@ -7,9 +7,6 @@ return {
 		bigfile = { enabled = true, auto_disable_lsp = true, auto_disable_treesitter = true },
 		explorer = {
 			enabled = true,
-			format = function(item, picker)
-				return require("core.cc_status").format(item, picker)
-			end,
 		},
 		animate = { enabled = true },
 		-- chunk draws a bracket around the block the cursor is in; the closest
@@ -199,6 +196,9 @@ return {
 				smart = { exclude = { "assets", "third_party" } },
 				grep = { exclude = { "assets", "third_party" } },
 			},
+			format = function(item, picker)
+				return require("core.cc_status").format(item, picker)
+			end,
 		},
 		rename = { enabled = true },
 		toggle = { enabled = true },
