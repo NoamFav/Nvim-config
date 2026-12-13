@@ -5,7 +5,12 @@ return {
 	opts = {
 		-- a giant file with full LSP + treesitter running is how you get a frozen editor
 		bigfile = { enabled = true, auto_disable_lsp = true, auto_disable_treesitter = true },
-		explorer = { enabled = true },
+		explorer = {
+			enabled = true,
+			format = function(item, picker)
+				return require("core.cc_status").format(item, picker)
+			end,
+		},
 		animate = { enabled = true },
 		-- chunk draws a bracket around the block the cursor is in; the closest
 		-- python will ever get to braces without lying about what's in the file

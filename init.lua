@@ -26,6 +26,7 @@ require("core.diagnostics")
 require("core.norminette").setup()
 require("core.semantic_tokens").setup()
 require("core.rainbow_var").setup()
+require("core.cc_status").setup()
 
 -- Setup lazy.nvim
 require("lazy").setup("plugins", {
