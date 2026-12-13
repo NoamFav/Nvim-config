@@ -191,6 +191,12 @@ return {
 				files = { exclude = { "assets", "third_party" } },
 				smart = { exclude = { "assets", "third_party" } },
 				grep = { exclude = { "assets", "third_party" } },
+				-- status badges from the CommonCore .status; same file eza reads
+				explorer = {
+					format = function(item, picker)
+						return require("core.cc_status").format(item, picker)
+					end,
+				},
 			},
 		},
 		rename = { enabled = true },
