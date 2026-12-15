@@ -134,7 +134,16 @@ M.setup_server_configs = function()
 				telemetry = { enable = false },
 			},
 		},
-	})
+	},
+
+    vim.lsp.config("ruff", {
+		init_options = {
+			settings = {
+				lineLength = 79,
+				lint = { extendSelect = { "E", "W" } },
+			},
+		},
+	}))
 end
 
 return M

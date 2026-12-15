@@ -8,7 +8,7 @@ return {
 			-- go/rust format via their own toolchains (gofmt/rustfmt).
 			-- codelldb (~150MB) isn't auto-installed: `:MasonInstall codelldb`
 			-- the day you actually need the debugger
-			local tools = { "prettier", "black", "stylua", "taplo", "shfmt" }
+			local tools = { "prettier", "ruff", "stylua", "taplo", "shfmt" }
 			-- the cluster ships clang-format, mason's copy is just a duplicate
 			if vim.fn.executable("clang-format") == 0 then
 				table.insert(tools, "clang-format")
@@ -34,6 +34,8 @@ return {
 								exe = "ruff",
 								args = {
 									"format",
+                                    "--line-length",
+									"79",
 									"--stdin-filename",
 									util.escape_path(util.get_current_buffer_file_path()),
 									"-",
