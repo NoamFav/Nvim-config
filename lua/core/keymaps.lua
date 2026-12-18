@@ -40,10 +40,6 @@ keymap("n", "<leader>tp", ":tabprev<CR>", d("Previous tab"))
 keymap("n", "<leader>to", ":tabnew<CR>", d("New tab"))
 keymap("n", "<leader>tc", ":tabclose<CR>", d("Close tab"))
 
--- Page navigation
-keymap("n", "<leader>pd", "<PageDown>", d("Page down"))
-keymap("n", "<leader>pu", "<PageUp>", d("Page up"))
-
 -- LSP keymaps, K deliberately overridden — lspsaga's float beats the builtin one
 keymap("n", "K", ":Lspsaga hover_doc ++keep<CR>", d("Hover doc (pinned)"))
 keymap("n", "<leader>rn", ":Lspsaga rename<CR>", d("Rename symbol"))
