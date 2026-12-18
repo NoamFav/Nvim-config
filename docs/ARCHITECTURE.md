@@ -89,7 +89,7 @@ init.lua
         ├── editor/              treesitter, harpoon, autopairs, autosave, comment…
         ├── lang/                Per-language extras (go, java, c, web, latex, matlab, jupyter)
         ├── lsp/                 mason, formatters, 42-header.nvim
-        ├── tools/               git, terminal, trouble, which-key
+        ├── tools/               git, terminal, which-key
         └── ui/                  colorschemes, lualine, snacks, devicons, fidget…
 ```
 

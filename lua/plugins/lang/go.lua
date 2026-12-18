@@ -15,7 +15,7 @@ return {
 		lsp_cfg = false,
 		lsp_inlay_hints = { enable = false }, -- lsp/servers.lua's LspAttach autocmd already does this
 		lsp_keymaps = false, -- don't want a second set of gd/gr fighting the ones from snacks.lua
-		trouble = true,
+		trouble = false,
 		luasnip = true,
 		dap_debug = true,
 		dap_debug_gui = true,

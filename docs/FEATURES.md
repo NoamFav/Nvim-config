@@ -37,7 +37,7 @@ Everything search-related goes through [`snacks.nvim`](https://github.com/folke/
 
 - **blink.cmp** completion — LSP, path, snippets, buffer text, emoji, and a personal dictionary, all fuzzy-scored together and updating on every keystroke
 - **Lspsaga** — a nicer floating UI for hover docs (`K`) and rename (`<leader>rn`) than the LSP defaults
-- **Trouble** — pinnable, auto-refreshing panes for diagnostics, LSP symbols, and references, so you can leave a diagnostics list open in a split while you fix things instead of re-triggering a picker each time
+- **Lspsaga** — pinnable, auto-refreshing panes for diagnostics, LSP symbols, and references, so you can leave a diagnostics list open in a split while you fix things instead of re-triggering a picker each time
 - **Cross-language semantic-token styling** ([`lua/core/semantic_tokens.lua`](../lua/core/semantic_tokens.lua)) — one styling pass (readonly = italic, deprecated = strikethrough, stdlib = italic, …) applied consistently across every server that emits standard semantic tokens, instead of relying on each colorscheme's per-language guesses
 - **fidget.nvim** — LSP progress spinners in the corner instead of blocking the command line, plus it takes over `vim.notify` for a consistent notification history (`<leader>n`)
 

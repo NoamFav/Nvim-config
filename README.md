@@ -63,7 +63,6 @@ A single Neovim config that stays fast across **28 language servers** without tu
 `snacks.nvim`
 `Harpoon`
 `LazyGit`
-`Trouble`
 
 <br>
 
@@ -92,7 +91,7 @@ A single Neovim config that stays fast across **28 language servers** without tu
 
 - **28 language servers**, native `vim.lsp.config`, zero `nvim-lspconfig` boilerplate
 - **blink.cmp** — LSP + path + snippets + buffer + emoji + dictionary sources
-- **Trouble** — pinned diagnostics/symbols panes, follow-cursor
+- **Lspsaga** — pinned diagnostics/symbols panes, follow-cursor
 - **Lspsaga** — hover docs, rename, code action menu
 
 </td>
