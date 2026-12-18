@@ -70,6 +70,7 @@ return {
 	{
 		"nvimdev/lspsaga.nvim",
 		event = "LspAttach",
+		keys = require("core.keymaps.lsp"),
 		dependencies = { "neovim/nvim-lspconfig" },
 		opts = {
 			lightbulb = {

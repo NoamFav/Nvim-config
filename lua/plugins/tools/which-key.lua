@@ -33,26 +33,6 @@ return {
 		local wk = require("which-key")
 		wk.setup(opts)
 
-		wk.add({
-			{ "<leader>b", group = "buffer" },
-			{ "<leader>c", group = "code/cmake" },
-			{ "<leader>d", group = "debug/format" },
-			{ "<leader>f", group = "find" },
-			{ "<leader>g", group = "git" },
-			{ "<leader>j", group = "java/maven" },
-			{ "<leader>m", group = "make/42" },
-			{ "<leader>o", group = "github" },
-			{ "<leader>q", group = "session" },
-			{ "<leader>r", group = "run/rename" },
-			{ "<leader>s", group = "search" },
-			{ "<leader>t", group = "tabs" },
-			{ "<leader>u", group = "ui/toggles" },
-			{ "<leader>x", group = "diagnostics/xcode" },
-			-- smart-splits.lua sets these without a desc
-			{ "<leader><leader>h", desc = "Swap buffer left" },
-			{ "<leader><leader>j", desc = "Swap buffer down" },
-			{ "<leader><leader>k", desc = "Swap buffer up" },
-			{ "<leader><leader>l", desc = "Swap buffer right" },
-		})
+		wk.add(require("core.keymaps.groups"))
 	end,
 }

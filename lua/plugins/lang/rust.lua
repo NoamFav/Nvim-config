@@ -1,6 +1,7 @@
 return {
 	"mrcjkb/rustaceanvim",
 	ft = { "rust" },
+	keys = require("core.keymaps.lang").rust,
 	init = function()
 		-- this owns rust_analyzer's startup itself (see lsp/servers.lua and
 		-- plugins/lsp/mason.lua for why rust_analyzer is excluded from the
@@ -15,14 +16,6 @@ return {
 						cargo = { allFeatures = true },
 					},
 				},
-				on_attach = function(_, bufnr)
-					-- :RustLsp debuggables opens a picker of binaries/tests to debug,
-					-- same codelldb adapter as core C debugging in tools/dap.lua
-					vim.keymap.set("n", "<leader>rd", "<cmd>RustLsp debuggables<cr>", {
-						buffer = bufnr,
-						desc = "Rust debuggables",
-					})
-				end,
 			},
 			-- same codelldb binary tools/dap.lua uses for C, mason-tool-installer keeps it installed
 			dap = {

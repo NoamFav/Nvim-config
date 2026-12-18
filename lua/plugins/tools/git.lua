@@ -15,10 +15,7 @@ return {
 	{
 		"sindrets/diffview.nvim",
 		cmd = { "DiffviewOpen", "DiffviewFileHistory" },
-		keys = {
-			{ "<leader>gv", "<cmd>DiffviewOpen<cr>", desc = "Diff View" },
-			{ "<leader>gh", "<cmd>DiffviewFileHistory %<cr>", desc = "File History" },
-		},
+		keys = require("core.keymaps.git"),
 		dependencies = { "nvim-lua/plenary.nvim" },
 		opts = {
 			-- wrapped diff lines are unreadable, and whitespace symbols just add noise here

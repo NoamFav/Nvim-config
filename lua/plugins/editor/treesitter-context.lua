@@ -1,15 +1,7 @@
 return {
 	"nvim-treesitter/nvim-treesitter-context",
 	event = { "BufReadPost", "BufNewFile" },
-	keys = {
-		{
-			"<leader>uk",
-			function()
-				require("treesitter-context").toggle()
-			end,
-			desc = "Toggle context header",
-		},
-	},
+	keys = require("core.keymaps.editor").context,
 	opts = {
 		max_lines = 4, -- cap how tall the context stack gets
 		multiline_threshold = 1, -- collapse multi-line signatures to one line
