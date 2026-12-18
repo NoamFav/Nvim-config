@@ -202,8 +202,21 @@ return {
 				},
 			},
 		},
+		gh = { enabled = true },
 		rename = { enabled = true },
 		toggle = { enabled = true },
+		-- highlights every reference to the word under the cursor, ]] / [[ below jump between them
+		words = { enabled = true },
+		-- one column for numbers, signs, gitsigns and folds instead of them fighting over a slot
+		statuscolumn = { enabled = true },
+		-- ii/ai text objects and [i/]i jumps; python has no braces for % to find
+		scope = { enabled = true },
+		-- vim.ui.input as a float instead of the cmdline prompt
+		input = { enabled = true },
+		-- `nvim file.c` draws the file before the plugins finish loading
+		quickfile = { enabled = true },
+		-- replaces toggleterm; a plain shell defaults to a bottom split, I want the float back
+		terminal = { win = { position = "float", border = "rounded" } },
 	},
 	keys = {
 		-- Top Pickers & Explorer
@@ -656,6 +669,42 @@ return {
 					},
 				})
 			end,
+		},
+		{
+			"<leader>op",
+			function()
+				Snacks.picker.gh_pr()
+			end,
+			desc = "GitHub PRs (open)",
+		},
+		{
+			"<leader>oP",
+			function()
+				Snacks.picker.gh_pr({ state = "all" })
+			end,
+			desc = "GitHub PRs (all)",
+		},
+		{
+			"<leader>oi",
+			function()
+				Snacks.picker.gh_issue()
+			end,
+			desc = "GitHub Issues (open)",
+		},
+		{
+			"<leader>oI",
+			function()
+				Snacks.picker.gh_issue({ state = "all" })
+			end,
+			desc = "GitHub Issues (all)",
+		},
+		{
+			"<C-t>",
+			function()
+				Snacks.terminal.toggle()
+			end,
+			desc = "Toggle Terminal",
+			mode = { "n", "i", "t" }, -- t so it closes from inside the terminal too
 		},
 	},
 }

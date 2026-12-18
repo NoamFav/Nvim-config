@@ -35,18 +35,24 @@ return {
 
 		wk.add({
 			{ "<leader>b", group = "buffer" },
-			{ "<leader>c", group = "code" },
-			{ "<leader>d", group = "diagnostics/debug" },
+			{ "<leader>c", group = "code/cmake" },
+			{ "<leader>d", group = "debug/format" },
 			{ "<leader>f", group = "find" },
 			{ "<leader>g", group = "git" },
 			{ "<leader>j", group = "java/maven" },
-			{ "<leader>l", group = "lsp" },
-			{ "<leader>m", group = "make" },
-			{ "<leader>n", group = "notifications" },
-			{ "<leader>o", group = "octo/pr" },
+			{ "<leader>m", group = "make/42" },
+			{ "<leader>o", group = "github" },
+			{ "<leader>q", group = "session" },
 			{ "<leader>r", group = "run/rename" },
-			{ "<leader>t", group = "tabs/terminal" },
-			{ "<leader>x", group = "diagnostics" },
+			{ "<leader>s", group = "search" },
+			{ "<leader>t", group = "tabs" },
+			{ "<leader>u", group = "ui/toggles" },
+			{ "<leader>x", group = "diagnostics/xcode" },
+			-- smart-splits.lua sets these without a desc
+			{ "<leader><leader>h", desc = "Swap buffer left" },
+			{ "<leader><leader>j", desc = "Swap buffer down" },
+			{ "<leader><leader>k", desc = "Swap buffer up" },
+			{ "<leader><leader>l", desc = "Swap buffer right" },
 		})
 	end,
 }
